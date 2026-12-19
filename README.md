@@ -77,7 +77,7 @@ Com `SMTP_ADDRESS` preenchido, a API manda o link de "esqueci minha senha" e a c
 ## Segurança
 
 - Login, cadastro, redefinição de senha, horários públicos, agendamento e cancelamento têm limite de tentativas por IP.
-- Trocar a senha ou desativar alguém derruba os atendimentos abertas dessa pessoa.
+- Trocar a senha ou desativar alguém derruba as sessões de login abertas dessa pessoa.
 
 ## AbacatePay (assinaturas)
 

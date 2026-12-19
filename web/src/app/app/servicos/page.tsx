@@ -242,7 +242,7 @@ export default function ServicosPage() {
             autoFocus
             value={name}
             error={fieldErrors.name}
-            placeholder="Atendimento — antebraço"
+            placeholder="Corte degradê"
             onChange={(e) => setName(e.target.value)}
           />
           <div>

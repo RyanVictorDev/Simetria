@@ -116,7 +116,7 @@ function StudioPicker({ choices, onBack }: { choices: LoginChoice; onBack: () =>
       setToken(data.token);
       router.push("/app");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Não foi possível abrir esse barbearia.");
+      setError(err instanceof Error ? err.message : "Não foi possível abrir essa barbearia.");
       setOpening(null);
     }
   }

@@ -1,5 +1,5 @@
 module AbacatePay
-  # Aplica um evento de assinatura (já verificado) à barbearia dono dele.
+  # Aplica um evento de assinatura (já verificado) à barbearia dona dele.
   class SubscriptionEvent
     attr_reader :studio, :subscription_to_cancel
 

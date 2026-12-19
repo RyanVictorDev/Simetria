@@ -311,7 +311,7 @@ export default function ConfigPage() {
                 max={240}
                 value={rules.buffer_minutes}
                 error={fieldErrors.buffer_minutes}
-                hint="Tempo para limpar a cadeira e preparar a próximo atendimento."
+                hint="Tempo para limpar a cadeira e preparar o próximo atendimento."
                 onChange={(e) => setRules((current) => ({ ...current, buffer_minutes: e.target.value }))}
               />
               <Field
@@ -343,7 +343,7 @@ export default function ConfigPage() {
         <div className="space-y-6">
           <Card className="ink-frame">
             <h2 className="text-lg font-semibold">Funcionamento</h2>
-            <p className="mt-1 text-sm text-muted">Vale para a barbearia inteiro. O cliente só vê horários dentro desses dias.</p>
+            <p className="mt-1 text-sm text-muted">Vale para a barbearia inteira. O cliente só vê horários dentro desses dias.</p>
             <div className="mt-5 space-y-2">
               {WEEK.map(({ day, label }) => {
                 const hour = hours.find((item) => item.day_of_week === day);

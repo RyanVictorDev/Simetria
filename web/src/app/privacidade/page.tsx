@@ -26,7 +26,7 @@ export default function PrivacidadePage() {
         <section>
           <h2 className="font-medium text-foreground">Dados coletados</h2>
           <p className="mt-2">
-            No agendamento público coletamos nome, e-mail, telefone e observações opcionais sobre o projeto. No cadastro da barbearia
+            No agendamento público coletamos nome, e-mail, telefone e observações opcionais sobre o corte. No cadastro da barbearia
             coletamos dados de conta (nome, e-mail, dados do estabelecimento).
           </p>
         </section>
@@ -47,7 +47,7 @@ export default function PrivacidadePage() {
         <section>
           <h2 className="font-medium text-foreground">Armazenamento e segurança</h2>
           <p className="mt-2">
-            Dados ficam na infraestrutura contratada pelo operador do Simetria e pelo barbearia usuário. Aplicamos controles de acesso,
+            Dados ficam na infraestrutura contratada pelo operador do Simetria e pela barbearia usuária. Aplicamos controles de acesso,
             HTTPS em produção e senhas com hash.
           </p>
         </section>
@@ -61,7 +61,7 @@ export default function PrivacidadePage() {
         <section>
           <h2 className="font-medium text-foreground">Responsáveis</h2>
           <p className="mt-2">
-            A barbearia é controlador dos dados dos clientes agendados. O Simetria atua como operador da plataforma, processando dados
+            A barbearia é controladora dos dados dos clientes agendados. O Simetria atua como operador da plataforma, processando dados
             conforme instruções da barbearia.
           </p>
         </section>

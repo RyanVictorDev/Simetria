@@ -584,7 +584,7 @@ function PriceLock({ locked, children }: { locked: boolean; children: ReactNode 
         role="tooltip"
         className="pointer-events-none absolute top-full left-1/2 z-30 mt-2 hidden w-56 -translate-x-1/2 rounded-lg border border-card-border bg-card px-2.5 py-1.5 text-center text-xs leading-snug text-foreground shadow-lg group-hover/tip:block group-focus-within/tip:block"
       >
-        Só dá para alterar o valor com o atendimento confirmada.
+        Só dá para alterar o valor com o atendimento confirmado.
       </span>
     </span>
   );

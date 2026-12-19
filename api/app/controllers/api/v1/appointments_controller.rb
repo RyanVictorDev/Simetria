@@ -118,7 +118,7 @@ module Api
           raise ActiveRecord::RecordInvalid, appointment
         end
         if %w[completed cancelled no_show].include?(before[:status]) && (payload.key?(:price_cents) || payload.key?(:price_confirmed))
-          appointment.errors.add(:base, "Só dá para alterar o valor com o atendimento confirmada.")
+          appointment.errors.add(:base, "Só dá para alterar o valor com o atendimento confirmado.")
           raise ActiveRecord::RecordInvalid, appointment
         end
 
@@ -153,7 +153,7 @@ module Api
         if STATUSES.include?(params[:status])
           scope = scope.where(status: params[:status])
         elsif period == "upcoming"
-          # Em "Próximos", atendimento cancelada ou falta não ocupa a agenda. Para
+          # Em "Próximos", atendimento cancelado ou falta não ocupa a agenda. Para
           # ver essas, o filtro de status continua mostrando.
           scope = scope.occupying
         end

@@ -26,7 +26,7 @@ class PermissionsTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
   end
 
-  test "dados de outro barbearia não aparecem" do
+  test "dados de outra barbearia não aparecem" do
     other_studio = create_studio(slug: "outra-barbearia")
     stranger = create_user(other_studio, role: "owner")
     service = create_service(@studio)

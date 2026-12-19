@@ -121,7 +121,7 @@ export default function DashboardPage() {
         <Card className="flex h-full flex-col">
           <p className="text-sm text-muted">Hoje</p>
           <p className="mt-2 text-3xl font-semibold tabular-nums">{data.today_count}</p>
-          <p className="mt-auto pt-3 text-xs text-muted">pendentes e confirmadas</p>
+          <p className="mt-auto pt-3 text-xs text-muted">pendentes e confirmados</p>
         </Card>
         <Card className="flex h-full flex-col">
           <p className="text-sm text-muted">Esta semana</p>

@@ -119,7 +119,7 @@ module Api
       end
 
       def default_policy
-        "Cancelamentos devem ser feitos com pelo menos 24h de antecedência. Atendimentos confirmadas podem exigir sinal."
+        "Cancelamentos devem ser feitos com pelo menos 24h de antecedência. Atendimentos confirmados podem exigir sinal."
       end
 
       def seed_defaults!(studio, _artist)

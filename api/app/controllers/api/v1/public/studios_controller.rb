@@ -103,7 +103,7 @@ module Api
             return render json: { message: "Agendamento já estava cancelado." }
           end
           unless %w[pending confirmed].include?(appointment.status)
-            return render json: { error: "Essa atendimento não pode mais ser cancelada pelo link." }, status: :unprocessable_entity
+            return render json: { error: "Esse atendimento não pode mais ser cancelado pelo link." }, status: :unprocessable_entity
           end
           unless cancellable?(appointment)
             return render json: { error: "Prazo de cancelamento expirado. Fale direto com a barbearia." }, status: :unprocessable_entity

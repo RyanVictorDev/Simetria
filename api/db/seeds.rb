@@ -23,7 +23,7 @@ if Rails.env.development? && Studio.none?
 
   artist = studio.users.create!(
     name: "Léo Navalha",
-    email: "luna@navalhadeouro.local",
+    email: "leo@navalhadeouro.local",
     password: SecureRandom.hex(12),
     role: "artist",
     color: "#f59e0b"

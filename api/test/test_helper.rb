@@ -4,7 +4,7 @@ require_relative "../config/environment"
 require "rails/test_help"
 
 module SimetriaTestHelpers
-  # Monta uma barbearia pronto para agendar: dono, barbeiro, serviço e
+  # Monta uma barbearia pronta para agendar: dono, barbeiro, serviço e
   # funcionamento de segunda a sábado, das 10h às 19h.
   def create_studio(slug: "barbearia-teste", plan: "studio", **attrs)
     studio = Studio.create!({

@@ -37,7 +37,7 @@ class AppointmentsTest < ActionDispatch::IntegrationTest
     assert_response :created
   end
 
-  test "reagendar para cima de outra atendimento também avisa" do
+  test "reagendar para cima de outro atendimento também avisa" do
     create_appointment(artist: @artist, hour: 14)
     moving = create_appointment(artist: @artist, hour: 11)
 
@@ -51,7 +51,7 @@ class AppointmentsTest < ActionDispatch::IntegrationTest
     assert_response :ok
   end
 
-  test "reativar atendimento cancelada num horário já ocupado avisa" do
+  test "reativar atendimento cancelado num horário já ocupado avisa" do
     cancelled = create_appointment(artist: @artist, hour: 14, status: "cancelled")
     create_appointment(artist: @artist, hour: 14)
 
@@ -60,7 +60,7 @@ class AppointmentsTest < ActionDispatch::IntegrationTest
     assert_response :conflict
   end
 
-  test "barbeiro só vê as próprias atendimentos" do
+  test "barbeiro só vê os próprios atendimentos" do
     mine = create_appointment(artist: @artist, hour: 11)
     theirs = create_appointment(artist: @other, hour: 11)
 

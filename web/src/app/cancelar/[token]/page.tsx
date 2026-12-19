@@ -71,7 +71,7 @@ export default function CancelBookingPage() {
           <>
             <h1 className="text-2xl font-semibold">Agendamento cancelado</h1>
             <p className="mt-2 text-muted">
-              Sua atendimento de {formatDateTime(info.starts_at)} no {info.studio_name} foi cancelada e a barbearia já foi avisado.
+              Seu atendimento de {formatDateTime(info.starts_at)} no {info.studio_name} foi cancelado e a barbearia já foi avisada.
             </p>
             <Link href={`/s/${info.studio_slug}`} className="mt-6 inline-block text-sm text-accent hover:underline">
               Marcar outro horário
@@ -96,7 +96,7 @@ export default function CancelBookingPage() {
                 {info.paid_cents > 0 && (
                   <p className="mt-2 text-sm text-muted">
                     Você já pagou {formatMoney(info.paid_cents)} à barbearia. O que acontece com esse valor segue a política
-                    de cancelamento do {info.studio_name}; a barbearia vai ser avisado.
+                    de cancelamento do {info.studio_name}; a barbearia vai ser avisada.
                   </p>
                 )}
                 {error && <p className="mt-3 text-sm text-danger">{error}</p>}

@@ -15,7 +15,7 @@ import { displayPhone, formatBrazilPhone, normalizePhone, validateBrazilPhone, v
 import { cn, formatDateTime, formatMoney } from "@/lib/utils";
 import { downloadIcs, googleCalendarUrl, whatsappUrl } from "@/lib/calendar";
 
-const steps = ["Serviço", "Artista", "Horário", "Seus dados"] as const;
+const steps = ["Serviço", "Barbeiro", "Horário", "Seus dados"] as const;
 
 type Customer = { name: string; email: string; phone: string; notes: string };
 type FieldKey = keyof Customer | "consent";
@@ -56,7 +56,7 @@ export default function PublicBookingPage() {
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
 
   useEffect(() => {
-    publicApi.studio(slug).then(setData).catch(() => setError("Barbearia não encontrado"));
+    publicApi.studio(slug).then(setData).catch(() => setError("Barbearia não encontrada"));
   }, [slug]);
 
   const service = useMemo(() => data?.services.find((s) => s.id === serviceId), [data, serviceId]);
@@ -227,7 +227,7 @@ export default function PublicBookingPage() {
             <path className="ink-check" d="M22 38 l10 10 18-22" />
           </svg>
           <h1 className="mt-4 text-2xl font-semibold">{firstName ? `Fechado, ${firstName}!` : "Agendamento confirmado"}</h1>
-          <p className="mt-1 text-muted">Seu horário está reservado. A barbearia já foi avisado.</p>
+          <p className="mt-1 text-muted">Seu horário está reservado. A barbearia já foi avisada.</p>
         </div>
 
         <Card className="seq-in mt-6 space-y-1" style={{ "--i": 2 } as CSSProperties}>
@@ -350,7 +350,7 @@ export default function PublicBookingPage() {
 
           {step === 1 && (
             <div className="space-y-3">
-              <h2 className="font-medium">Escolha o artista</h2>
+              <h2 className="font-medium">Escolha o barbeiro</h2>
               {data.artists.map((a) => (
                 <button
                   key={a.id}

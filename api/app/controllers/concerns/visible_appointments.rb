@@ -1,4 +1,4 @@
-# Barbeiro só enxerga as próprias atendimentos. Dono e responsável veem todas.
+# Barbeiro só enxerga os próprios atendimentos. Dono e responsável veem todas.
 module VisibleAppointments
   extend ActiveSupport::Concern
 

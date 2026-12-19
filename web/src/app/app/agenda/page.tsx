@@ -75,7 +75,7 @@ export default function AgendaPage() {
   const toast = useToast();
   const { role } = useStaff();
   const [items, setItems] = useState<Appointment[]>([]);
-  // Atendimentos que chegaram sozinhas (cliente marcou pelo link) ganham destaque
+  // Atendimentos que chegaram sozinhos (cliente marcou pelo link) ganham destaque
   // por alguns segundos, para ninguém deixar passar.
   const [freshIds, setFreshIds] = useState<number[]>([]);
   const knownIds = useRef<Set<number>>(new Set());
@@ -209,7 +209,7 @@ export default function AgendaPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold md:text-3xl">Agenda</h1>
-          <p className="text-sm text-muted md:text-base">{role === "artist" ? "Somente as seus atendimentos." : "Gerencie status dos atendimentos"}</p>
+          <p className="text-sm text-muted md:text-base">{role === "artist" ? "Somente os seus atendimentos." : "Gerencie status dos atendimentos"}</p>
         </div>
         <Button type="button" onClick={() => setEncaixeOpen(true)}>Encaixe</Button>
       </div>
@@ -304,7 +304,7 @@ export default function AgendaPage() {
               <span className="flex items-center gap-2">
                 <span className="truncate font-medium text-foreground">{appointment.customer_name}</span>
                 {freshIds.includes(appointment.id) && (
-                  <span className="shrink-0 rounded-full bg-accent-fill px-2 py-0.5 text-[10px] font-semibold uppercase text-on-accent">Nova</span>
+                  <span className="shrink-0 rounded-full bg-accent-fill px-2 py-0.5 text-[10px] font-semibold uppercase text-on-accent">Novo</span>
                 )}
               </span>
               <span className="block truncate text-sm text-muted">
