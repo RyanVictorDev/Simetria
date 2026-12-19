@@ -15,18 +15,18 @@ jobs:
       postgres:
         image: postgres:17-alpine
         env:
-          POSTGRES_USER: naregua
-          POSTGRES_PASSWORD: naregua
-          POSTGRES_DB: naregua_test
+          POSTGRES_USER: simetria
+          POSTGRES_PASSWORD: simetria
+          POSTGRES_DB: simetria_test
         ports: [ "5432:5432" ]
         options: >-
-          --health-cmd "pg_isready -U naregua"
+          --health-cmd "pg_isready -U simetria"
           --health-interval 5s --health-timeout 5s --health-retries 20
     env:
       RAILS_ENV: test
       DB_HOST: 127.0.0.1
-      DB_USERNAME: naregua
-      DB_PASSWORD: naregua
+      DB_USERNAME: simetria
+      DB_PASSWORD: simetria
       JWT_SECRET: ci-secret
     steps:
       - uses: actions/checkout@v6

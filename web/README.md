@@ -1,6 +1,6 @@
-# NaRégua — frontend
+# Simetria — frontend
 
-Interface Next.js do NaRégua. Configure a API via variável de ambiente no build/deploy.
+Interface Next.js do Simetria. Configure a API via variável de ambiente no build/deploy.
 
 ```bash
 cp .env.example .env.local

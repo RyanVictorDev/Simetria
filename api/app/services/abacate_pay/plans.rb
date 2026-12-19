@@ -1,12 +1,12 @@
 module AbacatePay
-  # Planos do NaRégua e o produto de assinatura correspondente no AbacatePay.
+  # Planos do Simetria e o produto de assinatura correspondente no AbacatePay.
   # O produto é procurado pelo externalId e criado se ainda não existir, então
   # a mesma configuração serve para o sandbox e para a produção.
   module Plans
     CATALOG = {
-      "solo" => { name: "NaRégua Solo", price_cents: 69_00, artists: 1 },
-      "studio" => { name: "NaRégua Equipe", price_cents: 129_00, artists: 5 },
-      "pro" => { name: "NaRégua Pro", price_cents: 199_00, artists: nil }
+      "solo" => { name: "Simetria Solo", price_cents: 69_00, artists: 1 },
+      "studio" => { name: "Simetria Equipe", price_cents: 129_00, artists: 5 },
+      "pro" => { name: "Simetria Pro", price_cents: 199_00, artists: nil }
     }.freeze
 
     module_function
@@ -16,7 +16,7 @@ module AbacatePay
     end
 
     def external_id(plan)
-      "naregua-#{plan}-mensal"
+      "simetria-#{plan}-mensal"
     end
 
     def plan_for_product(product_id_or_external_id)

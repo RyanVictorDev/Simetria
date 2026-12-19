@@ -3,7 +3,7 @@ class PasswordResetMailer < ApplicationMailer
     @links = links
     mail(
       to: email,
-      subject: "Crie uma senha nova no NaRégua"
+      subject: "Crie uma senha nova no Simetria"
     )
   end
 end

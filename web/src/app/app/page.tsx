@@ -54,10 +54,10 @@ export default function DashboardPage() {
         });
     load();
     // Quando um cliente marca ou cancela pelo link, os números atualizam sozinhos.
-    window.addEventListener("naregua:bookings-changed", load);
+    window.addEventListener("simetria:bookings-changed", load);
     return () => {
       active = false;
-      window.removeEventListener("naregua:bookings-changed", load);
+      window.removeEventListener("simetria:bookings-changed", load);
     };
   }, [attempt]);
 

@@ -20,7 +20,7 @@ export default function PrivacidadePage() {
 
       <Card className="mt-8 space-y-4 text-sm leading-relaxed text-muted">
         <p>
-          O <strong className="text-foreground">NaRégua</strong> é operado como plataforma de agendamento. Esta política descreve como
+          O <strong className="text-foreground">Simetria</strong> é operado como plataforma de agendamento. Esta política descreve como
           tratamos dados pessoais na aplicação, em conformidade com a Lei nº 13.709/2018 (LGPD).
         </p>
         <section>
@@ -47,7 +47,7 @@ export default function PrivacidadePage() {
         <section>
           <h2 className="font-medium text-foreground">Armazenamento e segurança</h2>
           <p className="mt-2">
-            Dados ficam na infraestrutura contratada pelo operador do NaRégua e pelo barbearia usuário. Aplicamos controles de acesso,
+            Dados ficam na infraestrutura contratada pelo operador do Simetria e pelo barbearia usuário. Aplicamos controles de acesso,
             HTTPS em produção e senhas com hash.
           </p>
         </section>
@@ -55,13 +55,13 @@ export default function PrivacidadePage() {
           <h2 className="font-medium text-foreground">Direitos do titular</h2>
           <p className="mt-2">
             Você pode solicitar acesso, correção, exclusão ou portabilidade entrando em contato com a barbearia onde agendou ou com o
-            operador do NaRégua pelo e-mail de suporte informado na landing.
+            operador do Simetria pelo e-mail de suporte informado na landing.
           </p>
         </section>
         <section>
           <h2 className="font-medium text-foreground">Responsáveis</h2>
           <p className="mt-2">
-            A barbearia é controlador dos dados dos clientes agendados. O NaRégua atua como operador da plataforma, processando dados
+            A barbearia é controlador dos dados dos clientes agendados. O Simetria atua como operador da plataforma, processando dados
             conforme instruções da barbearia.
           </p>
         </section>

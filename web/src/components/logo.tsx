@@ -5,10 +5,10 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
   const mark = (
     <span className={cn("inline-flex items-center gap-2 font-semibold tracking-tight", className)}>
       <span className="ink-mark grid h-9 w-9 place-items-center rounded-xl bg-accent-fill text-sm font-bold text-on-accent transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-105">
-        NR
+        S
       </span>
       <span>
-        Na<span className="text-accent">Régua</span>
+        Sime<span className="text-accent">tria</span>
       </span>
     </span>
   );

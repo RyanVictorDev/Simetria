@@ -14,13 +14,13 @@ export default function HomePage() {
         <div className="stencil-in">
           <p className="hero-chip mb-4 inline-flex items-center gap-2 rounded-full border border-card-border bg-card px-3 py-1 text-xs text-muted">
             <Sparkles className="h-3.5 w-3.5 text-accent" />
-            Feito para barbearias no Brasil
+            Feito para barbearias e visagistas
           </p>
           <h1 className="max-w-2xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-            Sua agenda no automático. Seu WhatsApp livre para atender quem está na cadeira.
+            Sua agenda no automático. Seu tempo livre para o corte certo de cada rosto.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted">
-            NaRégua une link público de agendamento, painel da barbearia e assinatura recorrente com AbacatePay — Pix e cartão.
+            Simetria une link público de agendamento, painel da barbearia e assinatura recorrente com AbacatePay — Pix e cartão.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/register" size="lg">
@@ -42,7 +42,7 @@ export default function HomePage() {
             Link público ativo · /s/sua-barbearia
           </div>
           <div className="mt-6 space-y-3 border-t border-card-border pt-6">
-            {["14:00 — Corte · Ana", "16:30 — Corte + barba · Léo", "19:00 — Barba · Bruno"].map((row) => (
+            {["14:00 — Visagismo · Ana", "16:30 — Corte + barba · Léo", "19:00 — Barba · Bruno"].map((row) => (
               <div key={row} className="session-row flex items-center justify-between rounded-xl bg-surface-muted px-4 py-3 text-sm">
                 <span>{row}</span>
                 <span className="text-accent">confirmado</span>
@@ -98,7 +98,7 @@ export default function HomePage() {
         <a href="/privacidade" className="nav-ink text-accent">
           Política de privacidade
         </a>
-        <p className="mt-2">© {new Date().getFullYear()} NaRégua</p>
+        <p className="mt-2">© {new Date().getFullYear()} Simetria</p>
       </footer>
       </div>
     </div>

@@ -3,7 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const STORAGE_KEY = "naregua-theme";
+const STORAGE_KEY = "simetria-theme";
 
 export function toggleTheme() {
   const root = document.documentElement;

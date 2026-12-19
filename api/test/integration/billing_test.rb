@@ -61,7 +61,7 @@ class BillingTest < ActionDispatch::IntegrationTest
         subscription: { id: subscription_id, amount: 199_00, currency: "BRL", method: "CARD", status: "ACTIVE", frequency: "MONTHLY" },
         customer: { id: "cust_teste", name: "Dona Teste", email: @owner.email, taxId: nil },
         checkout: { id: checkout_id, externalId: "studio-#{@studio.id}-#{plan}-abcd", metadata: { studio_id: @studio.id.to_s, plan: plan },
-                    items: [ { id: "prod_naregua-#{plan}-mensal", quantity: 1 } ] }
+                    items: [ { id: "prod_simetria-#{plan}-mensal", quantity: 1 } ] }
       }
     }.to_json
   end
@@ -79,7 +79,7 @@ class BillingTest < ActionDispatch::IntegrationTest
     assert_match %r{\Ahttps://app\.abacatepay\.com/pay/}, json["checkout_url"]
 
     sub = @fake.posted("/subscriptions/create").last[2]
-    assert_equal [ { id: "prod_naregua-pro-mensal", quantity: 1 } ], sub[:items]
+    assert_equal [ { id: "prod_simetria-pro-mensal", quantity: 1 } ], sub[:items]
     assert_equal "cust_teste", sub[:customerId]
     assert_equal({ studio_id: @studio.id.to_s, plan: "pro" }, sub[:metadata])
     assert_equal 199_00, @fake.posted("/products/create").last[2][:price]

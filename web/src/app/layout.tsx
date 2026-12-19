@@ -3,11 +3,11 @@ import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "NaRégua — Agenda para barbearias",
+  title: "Simetria — Agenda para barbearias e visagistas",
   description: "Agendamento online, painel da barbearia e assinatura via AbacatePay.",
 };
 
-const themeBoot = `(function(){try{var t=localStorage.getItem("naregua-theme");if(t!=="light"&&t!=="dark")t="dark";var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;}catch(e){}})();`;
+const themeBoot = `(function(){try{var t=localStorage.getItem("simetria-theme");if(t!=="light"&&t!=="dark")t="dark";var r=document.documentElement;r.dataset.theme=t;r.style.colorScheme=t;}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

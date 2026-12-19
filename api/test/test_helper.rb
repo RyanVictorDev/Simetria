@@ -3,7 +3,7 @@ ENV["JWT_SECRET"] ||= "test-secret"
 require_relative "../config/environment"
 require "rails/test_help"
 
-module NaReguaTestHelpers
+module SimetriaTestHelpers
   # Monta uma barbearia pronto para agendar: dono, barbeiro, serviço e
   # funcionamento de segunda a sábado, das 10h às 19h.
   def create_studio(slug: "barbearia-teste", plan: "studio", **attrs)
@@ -59,12 +59,12 @@ module NaReguaTestHelpers
 end
 
 class ActiveSupport::TestCase
-  include NaReguaTestHelpers
+  include SimetriaTestHelpers
   parallelize(workers: 1)
 end
 
 class ActionDispatch::IntegrationTest
-  include NaReguaTestHelpers
+  include SimetriaTestHelpers
 
   setup { Throttled::STORE.clear }
 end

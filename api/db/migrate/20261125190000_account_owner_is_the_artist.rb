@@ -12,7 +12,7 @@ class AccountOwnerIsTheArtist < ActiveRecord::Migration[8.1]
       WHERE working_hours.artist_id = guests.id
         AND guests.role = 'artist'
         AND guests.name = 'Artista convidado'
-        AND guests.email LIKE 'artista+%@naregua.local';
+        AND guests.email LIKE 'artista+%@simetria.local';
 
       UPDATE appointments
       SET artist_id = owners.id
@@ -21,7 +21,7 @@ class AccountOwnerIsTheArtist < ActiveRecord::Migration[8.1]
       WHERE appointments.artist_id = guests.id
         AND guests.role = 'artist'
         AND guests.name = 'Artista convidado'
-        AND guests.email LIKE 'artista+%@naregua.local';
+        AND guests.email LIKE 'artista+%@simetria.local';
 
       UPDATE blocks
       SET artist_id = owners.id
@@ -30,7 +30,7 @@ class AccountOwnerIsTheArtist < ActiveRecord::Migration[8.1]
       WHERE blocks.artist_id = guests.id
         AND guests.role = 'artist'
         AND guests.name = 'Artista convidado'
-        AND guests.email LIKE 'artista+%@naregua.local';
+        AND guests.email LIKE 'artista+%@simetria.local';
 
       UPDATE users AS owners
       SET role = 'artist'
@@ -40,12 +40,12 @@ class AccountOwnerIsTheArtist < ActiveRecord::Migration[8.1]
         AND owners.role = 'owner'
         AND guests.role = 'artist'
         AND guests.name = 'Artista convidado'
-        AND guests.email LIKE 'artista+%@naregua.local';
+        AND guests.email LIKE 'artista+%@simetria.local';
 
       DELETE FROM users
       WHERE role = 'artist'
         AND name = 'Artista convidado'
-        AND email LIKE 'artista+%@naregua.local';
+        AND email LIKE 'artista+%@simetria.local';
     SQL
   end
 

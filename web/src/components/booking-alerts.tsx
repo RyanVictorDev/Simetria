@@ -73,7 +73,7 @@ export function BookingAlertsProvider({ children }: { children: ReactNode }) {
           const deposit =
             latest.kind === "cancellation" && latest.paid_cents ? ` · já tinha pago ${formatMoney(latest.paid_cents)}` : "";
           toast.success(headline, fresh.length > 1 ? `${detail}${deposit} · +${fresh.length - 1}` : `${detail}${deposit}`);
-          window.dispatchEvent(new Event("naregua:bookings-changed"));
+          window.dispatchEvent(new Event("simetria:bookings-changed"));
         }
         seenId.current = Math.max(seenId.current, newest);
         primed.current = true;

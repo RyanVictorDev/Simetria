@@ -147,10 +147,10 @@ export default function AgendaPage() {
 
     const onLink = () => load(true);
     load();
-    window.addEventListener("naregua:bookings-changed", onLink);
+    window.addEventListener("simetria:bookings-changed", onLink);
     return () => {
       ignore = true;
-      window.removeEventListener("naregua:bookings-changed", onLink);
+      window.removeEventListener("simetria:bookings-changed", onLink);
     };
   }, [page, period, status, artistId, q, onDate, reloadKey, toast]);
 

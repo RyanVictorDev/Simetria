@@ -32,9 +32,9 @@ export function downloadIcs(event: CalendarEvent, uid: string) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//NaRégua//Agendamento//PT-BR",
+    "PRODID:-//Simetria//Agendamento//PT-BR",
     "BEGIN:VEVENT",
-    `UID:${uid}@naregua`,
+    `UID:${uid}@simetria`,
     `DTSTAMP:${stamp(new Date().toISOString())}`,
     `DTSTART:${stamp(event.startsAt)}`,
     `DTEND:${stamp(event.endsAt)}`,

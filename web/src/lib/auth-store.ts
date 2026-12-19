@@ -1,6 +1,6 @@
 "use client";
 
-const KEY = "naregua_token";
+const KEY = "simetria_token";
 
 export function getToken() {
   if (typeof window === "undefined") return null;

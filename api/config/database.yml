@@ -22,9 +22,9 @@ default: &default
 
 development:
   <<: *default
-  database: <%= ENV.fetch("DB_NAME", "naregua_development") %>
-  username: <%= ENV.fetch("DB_USERNAME", "naregua") %>
-  password: <%= ENV.fetch("DB_PASSWORD", "naregua") %>
+  database: <%= ENV.fetch("DB_NAME", "simetria_development") %>
+  username: <%= ENV.fetch("DB_USERNAME", "simetria") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "simetria") %>
   host: <%= ENV.fetch("DB_HOST", "localhost") %>
 
   # The specified database role being used to connect to PostgreSQL.
@@ -59,9 +59,9 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: naregua_test
-  username: <%= ENV.fetch("DB_USERNAME", "naregua") %>
-  password: <%= ENV.fetch("DB_PASSWORD", "naregua") %>
+  database: simetria_test
+  username: <%= ENV.fetch("DB_USERNAME", "simetria") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "simetria") %>
   host: <%= ENV.fetch("DB_HOST", "localhost") %>
 
 # As with config/credentials.yml, you never want to store sensitive information,

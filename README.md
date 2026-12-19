@@ -1,4 +1,4 @@
-# NaRégua
+# Simetria
 
 SaaS de agendamento para barbearias — painel do dono, fluxo público do cliente e assinatura com **AbacatePay**.
 
@@ -14,8 +14,8 @@ SaaS de agendamento para barbearias — painel do dono, fluxo público do client
 ### 1. Banco
 
 ```bash
-# PostgreSQL com usuário naregua / naregua (ou ajuste api/config/database.yml)
-createdb naregua_development -O naregua
+# PostgreSQL com usuário simetria / simetria (ou ajuste api/config/database.yml)
+createdb simetria_development -O simetria
 ```
 
 ### 2. API (porta 3041)
@@ -65,7 +65,7 @@ No PowerShell, `copy .env.example .env`. No terminal Unix, `cp .env.example .env
 
 O site fica em [http://127.0.0.1:3042](http://127.0.0.1:3042) e a API em [http://127.0.0.1:3041](http://127.0.0.1:3041).
 
-**Conta demo:** `demo@naregua.app` / `demo12345`  
+**Conta demo:** `demo@simetria.app` / `demo12345`  
 **Agenda pública:** `/s/navalha-de-ouro`
 
 ## E-mail

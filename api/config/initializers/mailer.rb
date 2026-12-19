@@ -5,7 +5,7 @@ module MailSettings
   end
 
   def self.from
-    ENV["MAIL_FROM"].presence || "NaRégua <nao-responda@naregua.app>"
+    ENV["MAIL_FROM"].presence || "Simetria <nao-responda@simetria.app>"
   end
 
   def self.web_origin
