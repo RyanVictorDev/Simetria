@@ -23,7 +23,7 @@ module Api
             role: "owner",
             account_owner: true,
             bookable: true,
-            color: "#f59e0b"
+            color: "#c5f25a"
           )
 
           seed_defaults!(studio, user)

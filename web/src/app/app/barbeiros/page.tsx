@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 type Artist = { id: number; name: string; email: string; color: string; role: StaffRole; account_owner?: boolean };
 
-const COLORS = ["#f59e0b", "#e11d48", "#7c3aed", "#0284c7", "#059669", "#db2777", "#ca8a04", "#44403c"];
+const COLORS = ["#c5f25a", "#38bdf8", "#a78bfa", "#f472b6", "#2dd4bf", "#fb7185", "#facc15", "#94a3b8"];
 
 const emptyForm = { name: "", email: "", password: "", color: COLORS[0], role: "artist" as StaffRole };
 

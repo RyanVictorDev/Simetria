@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +11,7 @@ const themeBoot = `(function(){try{var t=localStorage.getItem("simetria-theme");
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" data-theme="dark" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} antialiased`}>
+      <body className="antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         {children}
       </body>

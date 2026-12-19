@@ -5,7 +5,7 @@ module Api
       before_action :require_manager!
       before_action :require_active_subscription!, except: [ :index ]
 
-      COLORS = %w[#f59e0b #e11d48 #7c3aed #0284c7 #059669 #db2777 #ca8a04 #44403c].freeze
+      COLORS = %w[#c5f25a #38bdf8 #a78bfa #f472b6 #2dd4bf #fb7185 #facc15 #94a3b8].freeze
 
       def index
         artists = current_studio.users.artists.order(:name)

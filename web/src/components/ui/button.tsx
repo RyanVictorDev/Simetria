@@ -11,7 +11,7 @@ function buttonClass(variant: Variant, size: Size, className?: string) {
     size === "sm" && "px-3 py-1.5 text-sm",
     size === "md" && "px-4 py-2.5 text-sm",
     size === "lg" && "px-6 py-3 text-base",
-    variant === "primary" && "ink-sheen bg-accent-fill text-on-accent hover:-translate-y-0.5 hover:bg-amber-300 hover:shadow-[0_12px_30px_-16px_var(--accent-fill)] shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent-fill)_50%,transparent)]",
+    variant === "primary" && "ink-sheen bg-accent-fill text-on-accent hover:-translate-y-0.5 hover:bg-[color-mix(in_srgb,var(--accent-fill)_80%,white)] hover:shadow-[0_12px_30px_-16px_var(--accent-fill)] shadow-[0_0_0_1px_color-mix(in_srgb,var(--accent-fill)_50%,transparent)]",
     variant === "ghost" && "text-foreground hover:-translate-y-0.5 hover:bg-hover",
     variant === "outline" && "border border-card-border bg-card hover:-translate-y-0.5 hover:border-accent/70 hover:shadow-[0_12px_30px_-18px_var(--accent)]",
     className

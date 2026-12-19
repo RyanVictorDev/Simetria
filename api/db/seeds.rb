@@ -18,7 +18,7 @@ if Rails.env.development? && Studio.none?
     role: "owner",
     account_owner: true,
     bookable: false,
-    color: "#ea580c"
+    color: "#f472b6"
   )
 
   artist = studio.users.create!(
@@ -26,7 +26,7 @@ if Rails.env.development? && Studio.none?
     email: "leo@navalhadeouro.local",
     password: SecureRandom.hex(12),
     role: "artist",
-    color: "#f59e0b"
+    color: "#c5f25a"
   )
 
   studio.services.create!([

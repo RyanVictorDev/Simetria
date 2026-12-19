@@ -45,7 +45,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
 
   return createPortal(
     <div className="fixed inset-0 z-[85] flex items-end justify-center sm:items-center sm:p-4">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] light:bg-[rgb(28_20_16/0.22)]" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] light:bg-[rgb(10_18_32/0.22)]" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
