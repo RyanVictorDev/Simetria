@@ -1,0 +1,106 @@
+import { ArrowRight, Calendar, CreditCard, Sparkles, Users } from "lucide-react";
+import { HomeHeader } from "@/components/home-header";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
+import { PLANS as plans } from "@/lib/plans";
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen pb-20">
+      <HomeHeader />
+      <div className="mx-auto max-w-6xl px-6">
+      <section className="mb-24 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="stencil-in">
+          <p className="hero-chip mb-4 inline-flex items-center gap-2 rounded-full border border-card-border bg-card px-3 py-1 text-xs text-muted">
+            <Sparkles className="h-3.5 w-3.5 text-accent" />
+            Feito para barbearias no Brasil
+          </p>
+          <h1 className="max-w-2xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            Sua agenda no automático. Seu WhatsApp livre para atender quem está na cadeira.
+          </h1>
+          <p className="mt-6 max-w-xl text-lg text-muted">
+            NaRégua une link público de agendamento, painel da barbearia e assinatura recorrente com AbacatePay — Pix e cartão.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/register" size="lg">
+              Testar 14 dias <ArrowRight className="h-4 w-4" />
+            </Button>
+            <Button href="/login" size="lg" variant="outline">
+              Entrar no painel
+            </Button>
+          </div>
+        </div>
+
+        <Card className="ink-frame hover-card stencil-in relative overflow-hidden border-accent/20" style={{ animationDelay: "120ms" }}>
+          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/10 blur-3xl" />
+          <p className="text-xs uppercase tracking-[0.2em] text-muted">Painel — hoje</p>
+          <p className="mt-2 text-3xl font-semibold">6 atendimentos</p>
+          <p className="text-sm text-muted">3 cortes · 2 combos · 1 barba</p>
+          <div className="mt-3 flex w-full items-center gap-2 rounded-xl border border-success/30 bg-success/10 px-4 py-2.5 text-sm text-success">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            Link público ativo · /s/sua-barbearia
+          </div>
+          <div className="mt-6 space-y-3 border-t border-card-border pt-6">
+            {["14:00 — Corte · Ana", "16:30 — Corte + barba · Léo", "19:00 — Barba · Bruno"].map((row) => (
+              <div key={row} className="session-row flex items-center justify-between rounded-xl bg-surface-muted px-4 py-3 text-sm">
+                <span>{row}</span>
+                <span className="text-accent">confirmado</span>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </section>
+
+      <section id="features" className="mb-24 grid gap-6 md:grid-cols-3">
+        {[
+          { icon: Calendar, title: "Agenda inteligente", text: "Slots por barbeiro, serviço e duração real de atendimento." },
+          { icon: Users, title: "Duas visões", text: "Painel do dono e fluxo público mobile-first para o cliente." },
+          { icon: CreditCard, title: "AbacatePay", text: "Assinatura mensal com Pix Automático e cartão recorrente." },
+        ].map(({ icon: Icon, title, text }) => (
+          <Card key={title} className="hover-card">
+            <Icon className="mb-3 h-5 w-5 text-accent" />
+            <h3 className="font-semibold">{title}</h3>
+            <p className="mt-2 text-sm text-muted">{text}</p>
+          </Card>
+        ))}
+      </section>
+
+      <section id="pricing" className="mb-12">
+        <h2 className="text-3xl font-semibold">Planos simples</h2>
+        <p className="mt-2 text-muted">Sem mensalidade no gateway. Você paga só quando a barbearia assina.</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {plans.map((plan) => (
+            <Card
+              key={plan.name}
+              className={plan.highlight ? "hover-card border-accent/50 shadow-[0_0_40px_-12px_var(--accent)]" : "hover-card"}
+            >
+              <p className="flex items-center justify-between text-sm text-muted">
+                {plan.name}
+                {plan.highlight && (
+                  <span className="rounded-full bg-accent-fill px-2 py-0.5 text-[11px] font-semibold text-on-accent">Mais escolhido</span>
+                )}
+              </p>
+              <p className="mt-2 text-3xl font-semibold">
+                {plan.price}
+                <span className="text-base font-normal text-muted">/mês</span>
+              </p>
+              <p className="mt-2 text-sm text-muted">{plan.artists}</p>
+              <Button href="/register" className="mt-6 w-full" variant={plan.highlight ? "primary" : "outline"}>
+                Escolher {plan.name}
+              </Button>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <footer className="border-t border-card-border pt-8 text-center text-sm text-muted">
+        <a href="/privacidade" className="nav-ink text-accent">
+          Política de privacidade
+        </a>
+        <p className="mt-2">© {new Date().getFullYear()} NaRégua</p>
+      </footer>
+      </div>
+    </div>
+  );
+}

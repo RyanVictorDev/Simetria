@@ -1,0 +1,693 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #070707;
+  --foreground: #f5f3ef;
+  --muted: #a8a29e;
+  --card: #121212;
+  --card-border: #262626;
+  --accent: #f59e0b;
+  --accent-fill: #f59e0b;
+  --accent-dim: #b45309;
+  --on-accent: #1a1208;
+  --surface: #0d0d0d;
+  --surface-muted: rgb(0 0 0 / 0.38);
+  --menu: #101010;
+  --header: rgb(7 7 7 / 0.72);
+  --hover: rgb(255 255 255 / 0.06);
+  --overlay: rgb(0 0 0 / 0.72);
+  --glow: color-mix(in srgb, #f59e0b 28%, transparent);
+  --glow-edge: #1a1208;
+  --track: #2a2a2a;
+  --grain: rgb(245 158 11 / 0.16);
+  --grain-opacity: 0.22;
+  --danger: #fca5a5;
+  --success: #6ee7b7;
+  --shadow: #000;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f4efe6;
+  --foreground: #1c1410;
+  --muted: #6d5f55;
+  --card: #fffdf8;
+  --card-border: #e4d5c3;
+  --accent: #8f4e08;
+  --accent-fill: #f59e0b;
+  --accent-dim: #7c3f06;
+  --on-accent: #1a1208;
+  --surface: #fffaf3;
+  --surface-muted: #f3e8da;
+  --menu: #fffdf8;
+  --header: rgb(244 239 230 / 0.84);
+  --hover: rgb(28 20 16 / 0.06);
+  --overlay: rgb(28 20 16 / 0.46);
+  --glow: color-mix(in srgb, #e8a23a 42%, transparent);
+  --glow-edge: #f6d7ae;
+  --track: #e5d5c2;
+  --grain: rgb(140 90 40 / 0.22);
+  --grain-opacity: 0.45;
+  --danger: #b42318;
+  --success: #047857;
+  --shadow: #8d6b45;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-dim: var(--accent-dim);
+  --color-on-accent: var(--on-accent);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-menu: var(--menu);
+  --color-header: var(--header);
+  --color-hover: var(--hover);
+  --color-overlay: var(--overlay);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-track: var(--track);
+  --font-sans: var(--font-geist-sans);
+}
+
+@custom-variant light (&:is([data-theme="light"] *));
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background: var(--background);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.time-drum {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.time-drum::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@media (max-width: 767px) {
+  .app-scroll main {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .app-scroll,
+  .app-scroll * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .app-scroll::-webkit-scrollbar,
+  .app-scroll *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 12% -8%, var(--glow), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 100% 0%, var(--glow-edge) 0%, transparent 45%);
+  z-index: -1;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--grain-opacity);
+  background-image: radial-gradient(var(--grain) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+  mask-image: radial-gradient(ellipse at 20% 0%, #000 0%, transparent 70%);
+}
+
+@keyframes ink-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes ink-orbit {
+  to {
+    --ink-angle: 360deg;
+  }
+}
+
+@keyframes ink-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ink-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  30% {
+    transform: translateX(-4px);
+  }
+  70% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes ink-drip {
+  0%,
+  70%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  92% {
+    transform: scaleY(1.8);
+    opacity: 0;
+  }
+}
+
+@property --ink-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.stencil-in {
+  animation: ink-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.glass-panel {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 30px 80px -36px var(--shadow);
+}
+
+/*
+ * Liquid glass. A borda é um degradê de luz (mais forte no alto à esquerda,
+ * como um reflexo) e o fundo leva um véu fino da cor do tema. Sem suporte a
+ * refração (Safari, Firefox), fica o vidro fosco; com suporte, o script tira
+ * o desfoque e a borda passa a entortar o fundo (data-liquid="on").
+ */
+.liquid {
+  --glass-tint: color-mix(in srgb, var(--card) 46%, transparent);
+  --glass-rim-hi: rgb(255 255 255 / 0.5);
+  --glass-rim-lo: rgb(255 255 255 / 0.04);
+  --glass-sheen: rgb(255 255 255 / 0.08);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 80% at 18% 0%, var(--glass-sheen), transparent 55%) padding-box,
+    linear-gradient(var(--glass-tint), var(--glass-tint)) padding-box,
+    linear-gradient(
+        140deg,
+        var(--glass-rim-hi),
+        var(--glass-rim-lo) 32%,
+        var(--glass-rim-lo) 68%,
+        color-mix(in srgb, var(--glass-rim-hi) 55%, transparent)
+      )
+      border-box;
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.18),
+    inset 0 -8px 16px -12px rgb(255 255 255 / 0.12),
+    0 20px 44px -24px var(--shadow);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+}
+
+.liquid[data-liquid="on"] {
+  --glass-tint: color-mix(in srgb, var(--card) 22%, transparent);
+}
+
+/* Para painéis com muito texto (modal): mais véu, leitura em primeiro lugar. */
+.liquid-strong {
+  --glass-tint: color-mix(in srgb, var(--card) 80%, transparent);
+}
+
+.liquid-strong[data-liquid="on"] {
+  --glass-tint: color-mix(in srgb, var(--card) 74%, transparent);
+}
+
+[data-theme="light"] .liquid {
+  --glass-tint: color-mix(in srgb, var(--card) 52%, transparent);
+  --glass-rim-hi: rgb(255 255 255 / 0.95);
+  --glass-rim-lo: rgb(255 255 255 / 0.25);
+  --glass-sheen: rgb(255 255 255 / 0.4);
+}
+
+[data-theme="light"] .liquid[data-liquid="on"] {
+  --glass-tint: color-mix(in srgb, var(--card) 30%, transparent);
+}
+
+[data-theme="light"] .liquid-strong {
+  --glass-tint: color-mix(in srgb, var(--card) 88%, transparent);
+}
+
+[data-theme="light"] .liquid-strong[data-liquid="on"] {
+  --glass-tint: color-mix(in srgb, var(--card) 84%, transparent);
+}
+
+/* Barra de navegação: o texto da tela passa por baixo dela, então o miolo
+   leva um véu médio para os rótulos continuarem legíveis. */
+.liquid-bar[data-liquid="on"] {
+  --glass-tint: color-mix(in srgb, var(--card) 48%, transparent);
+}
+
+[data-theme="light"] .liquid-bar[data-liquid="on"] {
+  --glass-tint: color-mix(in srgb, var(--card) 56%, transparent);
+}
+
+/* Item ativo da barra: uma gota de vidro dentro do vidro. */
+.liquid-drop {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid,
+  .liquid[data-liquid="on"] {
+    --glass-tint: var(--card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.glass-in {
+  animation: glass-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes glass-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-life {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Entrada em sequência: cada item chega um pouco depois do anterior. */
+.seq-in {
+  animation: glass-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(min(var(--i, 0), 12) * 30ms);
+}
+
+/* Cegueira à mudança: o que mudou sozinho na tela pisca uma vez. */
+@keyframes fresh-glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent);
+    border-color: var(--accent);
+  }
+  70% {
+    box-shadow: 0 0 0 8px transparent;
+    border-color: var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.fresh-glow {
+  animation: fresh-glow 1.6s ease-out 2;
+}
+
+/* Rolagem com encaixe na faixa de dias. */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-row > * {
+  scroll-snap-align: start;
+}
+
+.toast-in {
+  animation: toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast-life {
+  transform-origin: left center;
+  animation: toast-life 4.2s linear forwards;
+}
+
+.ink-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.ink-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--ink-angle), transparent 0 68%, var(--accent) 80%, #fff4 88%, transparent 96%);
+  animation: ink-orbit 9s linear infinite;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.ink-mark {
+  position: relative;
+}
+
+.ink-mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 4px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: top;
+  animation: ink-drip 4.8s ease-in-out infinite;
+}
+
+.ink-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.ink-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.38) 48%, transparent 64%);
+  transform: translateX(-130%);
+}
+
+.ink-sheen:hover::after {
+  transform: translateX(130%);
+  transition: transform 0.7s ease;
+}
+
+.nav-ink {
+  position: relative;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.nav-ink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-ink:hover {
+  color: var(--foreground);
+}
+
+.nav-ink:hover::after {
+  transform: scaleX(1);
+}
+
+.hover-card {
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+.hover-card:hover {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--card-border));
+  box-shadow: 0 22px 44px -28px var(--accent);
+}
+
+.session-row {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s ease;
+}
+
+.session-row:hover {
+  transform: translateX(8px);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.hero-chip {
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-chip:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.needle-track {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.needle-fill {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  box-shadow: 0 0 12px var(--accent);
+  transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.needle-fill::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #fde68a;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.field-error {
+  animation: ink-shake 0.35s ease;
+}
+
+.ink-stroke,
+.ink-check {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink-stroke {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 190;
+  stroke-dashoffset: 190;
+  animation: ink-draw 0.8s ease forwards;
+}
+
+.ink-check {
+  stroke: var(--foreground);
+  stroke-width: 3;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: ink-draw 0.4s ease 0.55s forwards;
+}
+
+.theme-switch {
+  position: relative;
+  display: grid;
+  width: 4.4rem;
+  height: 2.2rem;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.theme-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: var(--accent-fill);
+  box-shadow: 0 8px 16px -10px var(--accent-fill);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="light"] .theme-switch-knob {
+  transform: translateX(0);
+}
+
+.theme-switch-icon {
+  position: relative;
+  z-index: 1;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-inline: auto;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.theme-switch-moon {
+  color: var(--on-accent);
+}
+
+[data-theme="light"] .theme-switch-sun {
+  color: var(--on-accent);
+}
+
+[data-theme="light"] .theme-switch-moon {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seq-in,
+  .fresh-glow,
+  .stencil-in,
+  .toast-in,
+  .toast-life,
+  .ink-frame::before,
+  .ink-mark::after,
+  .field-error,
+  .ink-stroke,
+  .ink-check {
+    animation: none;
+  }
+
+  .ink-stroke,
+  .ink-check {
+    stroke-dashoffset: 0;
+  }
+
+  .ink-sheen:hover::after,
+  .nav-ink::after,
+  .hover-card,
+  .session-row,
+  .hero-chip,
+  .theme-switch-knob,
+  html,
+  body {
+    transition: none;
+    scroll-behavior: auto;
+  }
+
+  .hover-card:hover,
+  .session-row:hover,
+  .hero-chip:hover {
+    transform: none;
+  }
+}

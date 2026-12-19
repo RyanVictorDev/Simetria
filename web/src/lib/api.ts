@@ -1,0 +1,138 @@
+function resolveApiUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/$/, "") ?? "";
+  if (!raw || raw === "same-origin") return "";
+  return raw;
+}
+
+const API_URL = resolveApiUrl();
+
+export type Overlap = { id: number; customer_name: string; starts_at: string; ends_at: string; service: string };
+
+export class ApiError extends Error {
+  status: number;
+  fields?: Record<string, string[]>;
+  overlaps?: Overlap[];
+  constructor(message: string, status: number, fields?: Record<string, string[]>, overlaps?: Overlap[]) {
+    super(message);
+    this.status = status;
+    this.fields = fields;
+    this.overlaps = overlaps;
+  }
+}
+
+export async function api<T>(
+  path: string,
+  options: RequestInit & { token?: string | null } = {}
+): Promise<T> {
+  const { token, headers, ...rest } = options;
+  const res = await fetch(`${API_URL}${path}`, {
+    ...rest,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...headers,
+    },
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new ApiError(data.error ?? "Erro na requisição", res.status, data.fields, data.overlaps);
+  }
+  return data as T;
+}
+
+function publicStudioPath(slug: string, suffix = "") {
+  const safe = encodeURIComponent(slug.trim());
+  return `/api/v1/public/studios/${safe}${suffix}`;
+}
+
+export const publicApi = {
+  studio: (slug: string) => api<PublicStudioResponse>(publicStudioPath(slug)),
+  slots: (slug: string, q: Record<string, string>) =>
+    api<{ slots: Slot[] }>(`${publicStudioPath(slug)}/slots?${new URLSearchParams(q)}`),
+  book: (slug: string, body: unknown) =>
+    api<{ appointment: BookedAppointment }>(`${publicStudioPath(slug)}/book`, {
+      method: "POST",
+      body: JSON.stringify({ booking: body }),
+    }),
+  cancellation: (token: string) =>
+    api<{ appointment: CancellationInfo }>(`/api/v1/public/bookings/cancel/${encodeURIComponent(token)}`),
+  cancel: (token: string) =>
+    api<{ message: string }>(`/api/v1/public/bookings/cancel/${encodeURIComponent(token)}`, { method: "POST" }),
+};
+
+export type CancellationInfo = {
+  starts_at: string;
+  ends_at: string;
+  status: string;
+  customer_name: string;
+  service: string;
+  artist: string;
+  studio_name: string;
+  studio_slug: string;
+  cancellation_hours: number;
+  cancellable: boolean;
+  paid_cents: number;
+};
+
+export type Slot = { starts_at: string; ends_at: string; label: string };
+export type BookedAppointment = { id: number; starts_at: string; ends_at: string; cancel_token: string; studio_name: string };
+
+export type PublicStudioResponse = {
+  studio: { name: string; slug: string; address?: string; phone?: string; instagram?: string; cancellation_policy?: string; booking_enabled: boolean };
+  services: { id: number; name: string; kind: string; duration_minutes: number; price_from_cents: number }[];
+  artists: { id: number; name: string; color: string }[];
+};
+
+export type AuthResponse = {
+  token: string;
+  user: { id: number; name: string; email: string; role: string };
+  studio: Studio;
+};
+
+export type Studio = {
+  id: number;
+  name: string;
+  slug: string;
+  phone?: string;
+  address?: string;
+  instagram?: string;
+  subscription_status: string;
+  plan: string;
+  trial_ends_at?: string;
+  pending_plan?: string | null;
+  current_period_end?: string | null;
+  subscription_active?: boolean;
+  cancellation_policy?: string;
+};
+
+export type DashboardData = {
+  today_count: number;
+  week_count: number;
+  today_cents: number;
+  today_by_method: Record<string, number>;
+  open_quotes: number;
+  upcoming: {
+    id: number;
+    starts_at: string;
+    customer_name: string;
+    service: string;
+    artist: string;
+    status: string;
+    price_cents: number | null;
+    price_confirmed: boolean;
+  }[];
+  activity: { id: number; summary: string; created_at: string }[];
+  public_booking_url: string;
+  cancellation_rate: number;
+};
+export type Billing = {
+  plan: string;
+  pending_plan: string | null;
+  subscription_status: string;
+  subscription_active: boolean;
+  trial_ends_at: string | null;
+  current_period_end: string | null;
+  paid: boolean;
+  provider: "abacatepay" | "mock";
+};

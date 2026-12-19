@@ -1,0 +1,91 @@
+class Studio < ApplicationRecord
+  has_many :users, dependent: :destroy
+  has_many :services, dependent: :destroy
+  has_many :working_hours, dependent: :destroy
+  has_many :closed_days, dependent: :destroy
+  has_many :blocks, dependent: :destroy
+  has_many :appointments, dependent: :destroy
+  has_many :payments, dependent: :destroy
+  has_many :audit_events, dependent: :delete_all
+  has_many :notifications, dependent: :delete_all
+
+  validates :name, :slug, presence: true
+  validates :slug, uniqueness: { message: "já está em uso" },
+    format: { with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/, message: "só pode ter letras minúsculas, números e hífen" },
+    length: { in: 3..40 }
+  validates :cancellation_policy, length: { maximum: 800 }, allow_blank: true
+  validates :cancellation_hours, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 720 }
+  validates :buffer_minutes, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 240 }
+  validates :min_booking_hours, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: 720 }
+  validate { errors.add(:timezone, "não é um fuso válido") unless ActiveSupport::TimeZone[timezone.to_s] }
+  validate :studio_details
+
+  before_validation :normalize_slug
+
+  PLANS = %w[solo studio pro].freeze
+
+  validates :plan, inclusion: { in: PLANS }
+  validates :pending_plan, inclusion: { in: PLANS }, allow_nil: true
+
+  def subscription_active?
+    case subscription_status
+    when "active" then true
+    when "trialing" then trial_ends_at.nil? || trial_ends_at > Time.current
+    # Cancelou: segue com acesso até o fim do período que já pagou.
+    when "cancelled" then current_period_end.present? && current_period_end >= Date.current
+    else false
+    end
+  end
+
+  def artists
+    users.artists
+  end
+
+  def artist_limit
+    case plan
+    when "studio" then 5
+    when "pro" then nil
+    else 1
+    end
+  end
+
+  def artist_limit_reached?
+    limit = artist_limit
+    limit.present? && artists.count >= limit
+  end
+
+  def artist_limit_message
+    return if artist_limit.nil?
+
+    if plan == "studio"
+      "O plano Equipe inclui até 5 barbeiros. O plano Pro libera a equipe inteira."
+    else
+      "O plano Solo inclui 1 barbeiro. Para incluir mais gente, mude para Equipe ou Pro."
+    end
+  end
+
+  private
+
+  def normalize_slug
+    self.slug = slug.to_s.downcase.strip.gsub(/[^a-z0-9-]/, "-").squeeze("-").gsub(/\A-|-\z/, "") if slug.present?
+    self.phone = ContactValidation.normalize_phone(phone) if phone.present?
+    return if instagram.blank?
+
+    handle = instagram.to_s.strip.sub(%r{\Ahttps?://(?:www\.)?instagram\.com/}i, "").delete_prefix("@").split("/").first.to_s
+    self.instagram = handle.present? ? "@#{handle}" : nil
+  end
+
+  def studio_details
+    if name.present? && (message = ContactValidation.place_name_error(name))
+      errors.add(:name, message)
+    end
+
+    if phone.present?
+      message = ContactValidation.phone_error(phone)
+      errors.add(:phone, message) if message
+    end
+
+    return if instagram.blank?
+    errors.add(:instagram, "deve ser um @ válido") unless instagram.match?(/\A@[A-Za-z0-9._]{1,30}\z/)
+  end
+end
