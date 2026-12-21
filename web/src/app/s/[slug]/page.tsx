@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, TextField } from "@/components/ui/field";
 import Link from "next/link";
-import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError, BookedAppointment, PublicStudioResponse, publicApi, Slot } from "@/lib/api";
@@ -22,17 +21,23 @@ type FieldKey = keyof Customer | "consent";
 
 const emptyCustomer: Customer = { name: "", email: "", phone: "", notes: "" };
 
+// O link é da barbearia: nada de menu do Simetria no topo, só o tema. A marca fica discreta no rodapé.
 function BookingTop() {
   return (
-    <div className="sticky top-3 z-30 flex items-center justify-between gap-4 rounded-[22px] liquid liquid-bar px-4 py-2.5">
-      <Logo />
-      <div className="flex items-center gap-3">
-        <ThemeToggle />
-        <Link href="/" className="nav-ink text-sm">
-          Início
-        </Link>
-      </div>
+    <div className="flex justify-end">
+      <ThemeToggle />
     </div>
+  );
+}
+
+function PoweredBy() {
+  return (
+    <p className="mt-10 text-center text-xs text-muted">
+      Agenda online por{" "}
+      <Link href="/" className="font-semibold text-foreground hover:text-accent">
+        Simetria
+      </Link>
+    </p>
   );
 }
 
@@ -191,7 +196,7 @@ export default function PublicBookingPage() {
     return (
       <div className="mx-auto min-h-screen max-w-2xl px-4 pb-16 pt-8">
         <BookingTop />
-        <div className="stencil-in mt-8">
+        <div className="stencil-in mt-2">
           <h1 className="text-3xl font-semibold">{data.studio.name}</h1>
           <p className="mt-4 text-muted">
             O agendamento online desta barbearia está pausado no momento.
@@ -275,6 +280,7 @@ export default function PublicBookingPage() {
             Cancelar agendamento
           </Link>
         </p>
+        <PoweredBy />
       </div>
     );
   }
@@ -282,7 +288,7 @@ export default function PublicBookingPage() {
   return (
     <div className="mx-auto min-h-screen max-w-2xl px-4 pb-16 pt-8">
       <BookingTop />
-      <div className="stencil-in mt-8">
+      <div className="stencil-in mt-2">
         <h1 className="text-3xl font-semibold">{data.studio.name}</h1>
         <div className="mt-2 flex flex-wrap gap-4 text-sm text-muted">
           {data.studio.address && (
@@ -560,6 +566,7 @@ export default function PublicBookingPage() {
           )}
         </div>
       </Card>
+      <PoweredBy />
     </div>
   );
 }

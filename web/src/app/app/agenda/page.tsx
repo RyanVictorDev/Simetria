@@ -18,7 +18,7 @@ import { cn, formatDateTime, sessionPriceLabel, statusLabel } from "@/lib/utils"
 const STATUSES = ["confirmed", "completed", "cancelled", "no_show"] as const;
 
 const PERIODS = [
-  { id: "upcoming", label: "Próximos" },
+  { id: "upcoming", label: "Hoje em diante" },
   { id: "past", label: "Passados" },
   { id: "all", label: "Todos" },
 ] as const;
@@ -161,6 +161,8 @@ export default function AgendaPage() {
 
   function chooseStatus(next: string) {
     setStatus(next);
+    // Concluído e falta só existem no passado: olhar só "de hoje em diante" esconderia quase tudo.
+    if ((next === "completed" || next === "no_show") && period === "upcoming") setPeriod("all");
     setPage(1);
   }
 
@@ -286,7 +288,7 @@ export default function AgendaPage() {
         )}
         {empty && (
           <p className="text-sm text-muted">
-            {narrowed ? "Nenhum atendimento com esses filtros." : onDate ? "Nenhum atendimento nessa data." : period === "upcoming" ? "Nada pela frente." : period === "past" ? "Nenhum atendimento passada." : "Sem agendamentos ainda."}
+            {narrowed ? "Nenhum atendimento com esses filtros." : onDate ? "Nenhum atendimento nessa data." : period === "upcoming" ? "Nada pela frente." : period === "past" ? "Nenhum atendimento passado." : "Sem agendamentos ainda."}
           </p>
         )}
         {items.map((appointment, index) => (
