@@ -46,7 +46,7 @@ export default function CancelBookingPage() {
 
   return (
     <div className="mx-auto min-h-screen max-w-lg px-4 pb-16 pt-8">
-      <div className="flex items-center justify-between gap-4">
+      <div className="sticky top-3 z-30 flex items-center justify-between gap-4 rounded-[22px] liquid liquid-bar px-4 py-2.5">
         <Logo />
         <ThemeToggle />
       </div>
@@ -71,7 +71,7 @@ export default function CancelBookingPage() {
           <>
             <h1 className="text-2xl font-semibold">Agendamento cancelado</h1>
             <p className="mt-2 text-muted">
-              Seu atendimento de {formatDateTime(info.starts_at)} no {info.studio_name} foi cancelado e a barbearia já foi avisada.
+              Seu horário de {formatDateTime(info.starts_at)} em {info.studio_name} foi cancelado e a barbearia já foi avisada.
             </p>
             <Link href={`/s/${info.studio_slug}`} className="mt-6 inline-block text-sm text-accent hover:underline">
               Marcar outro horário

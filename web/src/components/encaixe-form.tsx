@@ -205,7 +205,7 @@ export function EncaixeForm({ role, onCreated }: Props) {
         value={price}
         error={errors.price}
         placeholder="A confirmar"
-        hint="Vazio fica a confirmar. Dá para fechar o orçamento depois."
+        hint="Vazio fica a confirmar. Dá para ajustar o valor depois."
         onChange={(event) => {
           setPriceTouched(true);
           setPrice(event.target.value);

@@ -275,7 +275,7 @@ export default function ServicosPage() {
             onChange={(e) => setDuration(e.target.value)}
           />
           <Field
-            label="Preço a partir de"
+            label="Preço"
             name="price"
             inputMode="decimal"
             value={price}

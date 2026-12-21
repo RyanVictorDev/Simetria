@@ -1,7 +1,8 @@
-Oi, <%= @appointment.customer_name %>!
+Oi, <%= @appointment.customer_name.split.first %>!
 
-Seu horário no <%= @studio.name %> está confirmado.
+Seu horário está confirmado.
 
+<%= @studio.name %>
 <%= @appointment.service.name %> com <%= @appointment.artist.name %>
 <%= @when %>
 <% if @studio.address.present? %><%= @studio.address %>
@@ -9,5 +10,5 @@ Seu horário no <%= @studio.name %> está confirmado.
 <% if @studio.cancellation_policy.present? %>
 <%= @studio.cancellation_policy %>
 <% end %>
-Precisa cancelar? Use este link até <%= @studio.cancellation_hours %>h antes do atendimento:
+Precisa cancelar? Use este link até <%= @studio.cancellation_hours %>h antes do horário:
 <%= @cancel_url %>
