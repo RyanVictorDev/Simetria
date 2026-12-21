@@ -56,7 +56,12 @@ class Studio < ApplicationRecord
     users.artists
   end
 
+  # No teste grátis a barbearia testa com a equipe toda que o plano Equipe permite.
+  TRIAL_ARTIST_LIMIT = 5
+
   def artist_limit
+    return TRIAL_ARTIST_LIMIT if subscription_status == "trialing" && plan == "solo"
+
     case plan
     when "studio" then 5
     when "pro" then nil
@@ -72,7 +77,9 @@ class Studio < ApplicationRecord
   def artist_limit_message
     return if artist_limit.nil?
 
-    if plan == "studio"
+    if subscription_status == "trialing" && plan == "solo"
+      "No teste grátis dá para cadastrar até #{TRIAL_ARTIST_LIMIT} barbeiros. Para mais gente, escolha o plano Pro."
+    elsif plan == "studio"
       "O plano Equipe inclui até 5 barbeiros. O plano Pro libera a equipe inteira."
     else
       "O plano Solo inclui 1 barbeiro. Para incluir mais gente, mude para Equipe ou Pro."

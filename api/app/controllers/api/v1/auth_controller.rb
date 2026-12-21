@@ -7,12 +7,18 @@ module Api
       throttle to: 10, within: 5.minutes, only: :login, name: "login"
       throttle to: 10, within: 5.minutes, only: :choose_studio, name: "choose_studio"
 
+      BARBER_DEFAULTS = { min_booking_hours: 1, buffer_minutes: 5, cancellation_hours: 2 }.freeze
+
       def register
         user = nil
         ActiveRecord::Base.transaction do
           studio = Studio.new(studio_params)
           studio.trial_ends_at = 14.days.from_now
           studio.subscription_status = "trialing"
+          # Barbearia trabalha com cliente que marca no mesmo dia e cortes em sequência.
+          studio.min_booking_hours = BARBER_DEFAULTS[:min_booking_hours]
+          studio.buffer_minutes = BARBER_DEFAULTS[:buffer_minutes]
+          studio.cancellation_hours = BARBER_DEFAULTS[:cancellation_hours]
           studio.cancellation_policy ||= default_policy
           studio.save!
 
@@ -119,7 +125,7 @@ module Api
       end
 
       def default_policy
-        "Cancelamentos devem ser feitos com pelo menos 24h de antecedência. Atendimentos confirmados podem exigir sinal."
+        "Atrasos de mais de 15 minutos podem precisar ser remarcados."
       end
 
       def seed_defaults!(studio, _artist)

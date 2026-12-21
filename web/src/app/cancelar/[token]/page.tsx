@@ -71,7 +71,7 @@ export default function CancelBookingPage() {
           <>
             <h1 className="text-2xl font-semibold">Agendamento cancelado</h1>
             <p className="mt-2 text-muted">
-              Seu atendimento de {formatDateTime(info.starts_at)} no {info.studio_name} foi cancelado e a barbearia já foi avisada.
+              Seu horário de {formatDateTime(info.starts_at)} em {info.studio_name} foi cancelado e a barbearia já foi avisada.
             </p>
             <Link href={`/s/${info.studio_slug}`} className="mt-6 inline-block text-sm text-accent hover:underline">
               Marcar outro horário

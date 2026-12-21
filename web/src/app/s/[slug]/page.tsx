@@ -261,7 +261,7 @@ export default function PublicBookingPage() {
               target="_blank"
               rel="noreferrer"
             >
-              <MessageCircle className="h-4 w-4" /> Mandar referências no WhatsApp
+              <MessageCircle className="h-4 w-4" /> Falar com a barbearia no WhatsApp
             </Button>
           )}
         </div>
@@ -338,7 +338,7 @@ export default function PublicBookingPage() {
                 >
                   <p className="font-medium">{s.name}</p>
                   <p className="text-sm text-muted">
-                    {s.duration_minutes} min · {s.price_from_cents ? `a partir de ${formatMoney(s.price_from_cents)}` : formatMoney(s.price_from_cents)}
+                    {s.duration_minutes} min · {formatMoney(s.price_from_cents)}
                   </p>
                 </button>
               ))}

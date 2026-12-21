@@ -73,7 +73,7 @@ export default function ClientesPage() {
   function comeBackText(client: Client) {
     const firstName = client.name.split(" ")[0];
     const link = typeof window === "undefined" ? "" : `${window.location.origin}/s/${studio.slug}`;
-    return `Oi, ${firstName}! Faz um tempinho que você não aparece aqui no ${studio.name}. Bora deixar o visual em dia? Escolhe o melhor horário por aqui: ${link}`;
+    return `Oi, ${firstName}! ${studio.name} aqui. Faz um tempinho que você não aparece, bora deixar o visual em dia? Escolhe o melhor horário por aqui: ${link}`;
   }
 
   return (

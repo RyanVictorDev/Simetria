@@ -17,7 +17,9 @@ export function formatBrl(cents: number) {
 export function sessionPriceLabel(cents: number | null | undefined, confirmed: boolean) {
   if (cents == null) return "A confirmar";
   const value = formatBrl(cents);
-  return confirmed ? value : `A partir de ${value}`;
+  // Na barbearia o preço do serviço é o preço; não existe "a partir de".
+  void confirmed;
+  return value;
 }
 
 export const PAYMENT_LABELS: Record<string, string> = {
