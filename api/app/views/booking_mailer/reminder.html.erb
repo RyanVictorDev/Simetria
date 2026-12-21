@@ -9,5 +9,5 @@
 <% if @can_cancel %>
 <p>Não vai conseguir ir? <a href="<%= @cancel_url %>">Cancele por aqui</a> até <%= @studio.cancellation_hours %>h antes, assim o horário fica livre para outra pessoa.</p>
 <% else %>
-<p><% if @studio.phone.present? %>Se não puder vir, avise pelo WhatsApp <%= @studio.phone %>, assim o horário fica livre para outra pessoa.<% else %>Se não puder vir, avise a gente, assim o horário fica livre para outra pessoa.<% end %></p>
+<p><% if @studio.phone.present? %>Se não puder vir, avise pelo WhatsApp <%= @studio_phone %>, assim o horário fica livre para outra pessoa.<% else %>Se não puder vir, avise a gente, assim o horário fica livre para outra pessoa.<% end %></p>
 <% end %>

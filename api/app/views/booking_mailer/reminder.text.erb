@@ -9,5 +9,5 @@ Passando para lembrar do seu horário <%= @day_word %>.
 <% end %>
 <% if @can_cancel %>Não vai conseguir ir? Cancele por este link até <%= @studio.cancellation_hours %>h antes, assim o horário fica livre para outra pessoa:
 <%= @cancel_url %>
-<% else %><% if @studio.phone.present? %>Se não puder vir, avise pelo WhatsApp <%= @studio.phone %>, assim o horário fica livre para outra pessoa.<% else %>Se não puder vir, avise a gente, assim o horário fica livre para outra pessoa.<% end %>
+<% else %><% if @studio.phone.present? %>Se não puder vir, avise pelo WhatsApp <%= @studio_phone %>, assim o horário fica livre para outra pessoa.<% else %>Se não puder vir, avise a gente, assim o horário fica livre para outra pessoa.<% end %>
 <% end %>

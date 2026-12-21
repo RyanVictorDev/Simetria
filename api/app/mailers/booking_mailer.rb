@@ -9,6 +9,7 @@ class BookingMailer < ApplicationMailer
   end
 
   def reminder(appointment, now = Time.current)
+    @studio_phone = self.class.display_phone(appointment.studio.phone)
     @appointment = appointment
     @studio = appointment.studio
     zone = ActiveSupport::TimeZone[@studio.timezone] || Time.zone
@@ -17,5 +18,16 @@ class BookingMailer < ApplicationMailer
     @day_word = appointment.starts_at.in_time_zone(zone).to_date == now.in_time_zone(zone).to_date ? "hoje" : "amanhã"
     @can_cancel = now < appointment.starts_at - @studio.cancellation_hours.hours
     mail(to: appointment.customer_email, subject: "Lembrete: seu horário é #{@day_word} · #{@studio.name}")
+  end
+
+  # 85988887777 vira (85) 98888-7777.
+  def self.display_phone(raw)
+    digits = raw.to_s.gsub(/\D/, "")
+    digits = digits[2..] if digits.start_with?("55") && digits.length > 11
+    case digits.length
+    when 11 then "(#{digits[0, 2]}) #{digits[2, 5]}-#{digits[7, 4]}"
+    when 10 then "(#{digits[0, 2]}) #{digits[2, 4]}-#{digits[6, 4]}"
+    else raw.to_s
+    end
   end
 end

@@ -63,7 +63,7 @@ class AppointmentReminderTest < ActiveSupport::TestCase
 
     mail = ActionMailer::Base.deliveries.last
     assert_match "é hoje", mail.subject
-    assert_match "avise pelo WhatsApp", mail.text_part.body.to_s
+    assert_match "avise pelo WhatsApp (85) 98888-7777", mail.text_part.body.to_s
     refute_match "/cancelar/", mail.text_part.body.to_s
   end
 
